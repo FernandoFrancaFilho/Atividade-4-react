@@ -1,0 +1,1 @@
+Foram implementadas as funções solicitadas no enunciado da questão.

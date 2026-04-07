@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      function Example() {
+        const [counts, setCounts] = React.useState([0, 0, 0]);
+
+        function incrementAll() {
+          const newCounts = counts.map(c => c + 1);
+          setCounts(newCounts);
+        }
+
+        return (
+          <>
+            <Botao count={counts[0]} onClick={incrementAll}>Botao 1</Botao>
+            <Botao count={counts[1]} onClick={incrementAll}>Botao 2</Botao>
+            <Botao count={counts[2]} onClick={incrementAll}>Botao 3</Botao>
+          </>
+        );
+      }
+
+      function Botao({ count, onClick, children }) {
+        return (
+          <>
+            <span>{count}</span>
+            <button onClick={onClick}>{children}</button>
+            <br />
+          </>
+        );
+      }
+
+      ReactDOM.render(<Example />, document.getElementById("root"));
+    </script>
+  </body>
+</html>
